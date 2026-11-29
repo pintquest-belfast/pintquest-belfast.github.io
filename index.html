@@ -4,32 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Pint Quest" />
-  <meta name="theme-color" content="#2C6E49" />
+  <meta name="theme-color" content="#F6F1E3" />
   <title>Pint Quest — Belfast Sub-£5 Tavern Compendium</title>
 
-  <!-- Google Fonts for Hyrule / Editorial Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Pint Quest: Belfast","short_name":"Pint Quest","start_url":".","display":"standalone","background_color":"#F6F1E3","theme_color":"#2C6E49","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%27110%27 fill=%27%232C6E49%27/%3E%3Ctext x=%2750%25%27 y=%2756%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%27280%27%3E%F0%9F%8D%BA%3C/text%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml"}]}' />
 
-  <!-- Embedded PWA Manifest -->
-  <link rel="manifest" id="pwa-manifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --parchment-bg: #F6F1E3;
-      --card-cream: #FFFDF7;
-      --border-gold: #D6C7A9;
-      --text-ink: #242118;
-      --text-muted: #6B6352;
+      --parchment-card: #FFFDF7;
+      --parchment-border: #DFD6BE;
+      --ink-primary: #242118;
+      --ink-secondary: #68604D;
       --hyrule-green: #2C6E49;
-      --hyrule-green-bg: rgba(44, 110, 73, 0.12);
-      --danger-red: #B8292F;
-      --danger-red-bg: rgba(184, 41, 47, 0.12);
+      --hyrule-green-soft: #E5F0E8;
       --tunic-blue: #2374AB;
-      --tunic-blue-bg: rgba(35, 116, 171, 0.12);
+      --tunic-blue-soft: #E5EFF6;
+      --blood-crimson: #B8292F;
+      --blood-crimson-soft: #F9E6E7;
+      --antique-gold: #C89D3C;
     }
 
     * {
@@ -42,23 +41,22 @@
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--parchment-bg);
-      color: var(--text-ink);
+      color: var(--ink-primary);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* =========================================================
-       SPLASH SCREEN (3-LAYER PAINTED ART + SWORD ANIMATION)
-       ========================================================= */
+    /* ==================== SPLASH SCREEN ==================== */
     #splash-screen {
       position: fixed;
       inset: 0;
-      z-index: 1000;
+      z-index: 999;
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       overflow: hidden;
+      background-color: #2185C5;
       transition: opacity 0.65s ease, visibility 0.65s ease;
     }
 
@@ -68,7 +66,6 @@
       pointer-events: none;
     }
 
-    /* Layer 1: Meadow Background Image */
     .splash-bg {
       position: absolute;
       inset: 0;
@@ -78,421 +75,344 @@
       object-position: center bottom;
       z-index: 1;
       user-select: none;
-      -webkit-user-drag: none;
     }
 
-    /* Subtle top/bottom atmospheric vignette for crisp text readability */
-    .splash-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(
-        180deg,
-        rgba(12, 34, 58, 0.28) 0%,
-        rgba(12, 34, 58, 0.04) 40%,
-        rgba(12, 34, 58, 0.08) 72%,
-        rgba(18, 36, 20, 0.35) 100%
-      );
-      pointer-events: none;
-    }
-
-    /* Top Concept Intro Banner */
-    .splash-header {
+    .splash-header-card {
       position: relative;
       z-index: 4;
+      margin-top: max(36px, env(safe-area-inset-top, 36px));
+      width: min(90%, 440px);
+      background: rgba(255, 253, 247, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(200, 157, 60, 0.55);
+      border-radius: 18px;
+      padding: 18px 22px;
       text-align: center;
-      padding: max(env(safe-area-inset-top), 34px) 20px 12px;
-      max-width: 480px;
-      width: 100%;
+      box-shadow: 0 10px 30px rgba(18, 38, 58, 0.16);
     }
 
-    .splash-kicker {
-      display: inline-block;
+    .splash-eyebrow {
       font-family: 'Cinzel', serif;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #FFFDF7;
-      background: rgba(24, 48, 72, 0.45);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      padding: 5px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 253, 247, 0.35);
-      margin-bottom: 10px;
+      color: var(--hyrule-green);
+      margin-bottom: 4px;
     }
 
-    .splash-main-title {
+    .splash-title {
       font-family: 'Cinzel', serif;
-      font-size: clamp(2.1rem, 7vw, 3rem);
-      font-weight: 900;
-      color: #FFFDF7;
+      font-size: 1.85rem;
+      font-weight: 800;
       letter-spacing: 0.06em;
-      text-shadow: 0 3px 16px rgba(10, 28, 48, 0.55);
-      line-height: 1.1;
+      color: var(--ink-primary);
+      line-height: 1.15;
       margin-bottom: 8px;
     }
 
-    .splash-concept {
-      font-size: 0.92rem;
-      line-height: 1.45;
-      color: #F8FAFC;
-      font-weight: 500;
-      text-shadow: 0 2px 10px rgba(10, 28, 48, 0.65);
-      max-width: 360px;
-      margin: 0 auto;
+    .splash-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #363022;
     }
 
-    /* Center Interactive Stage (Layer 2 Sword + Layer 3 Begin Quest Text) */
-    .quest-trigger-stage {
+    /* Central interactive Begin Quest + Sword stage */
+    .quest-stage {
       position: relative;
-      z-index: 3;
+      z-index: 4;
       width: 100%;
-      max-width: 520px;
-      height: 180px;
+      flex: 1;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12vh;
+      padding-bottom: 40px;
     }
 
-    /* Layer 2: Sword Image (Starts off-screen left, darts behind text) */
-    #sword-canvas {
+    .sword-layer {
       position: absolute;
-      z-index: 2;
-      width: min(86vw, 400px);
-      height: auto;
+      top: 41%;
       left: 50%;
-      top: 50%;
-      /* Start completely off-screen to the left */
-      transform: translate(-180vw, -50%);
+      width: min(88vw, 410px);
+      transform: translate(-185%, -50%);
       opacity: 0;
+      z-index: 2;
       pointer-events: none;
-      filter: drop-shadow(0 8px 16px rgba(12, 28, 46, 0.45));
-      transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease;
+      transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      filter: drop-shadow(0 8px 16px rgba(15, 25, 35, 0.32));
     }
 
-    #sword-canvas.dart-in {
-      opacity: 1;
+    .sword-layer.dart-in {
       transform: translate(-50%, -50%);
+      opacity: 1;
     }
 
-    /* Layer 3: BEGIN QUEST Button Image */
-    #begin-quest-btn {
+    .begin-quest-btn {
       position: relative;
       z-index: 3;
       background: none;
       border: none;
       cursor: pointer;
-      padding: 8px;
+      padding: 12px;
+      width: min(88vw, 405px);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease, filter 0.2s ease;
-      animation: gentlePulse 3s ease-in-out infinite;
+      transition: transform 0.18s ease;
     }
 
-    #begin-quest-btn:hover {
-      transform: scale(1.04);
+    .begin-quest-btn:hover {
+      transform: scale(1.03);
     }
 
-    #begin-quest-btn:active {
+    .begin-quest-btn:active {
       transform: scale(0.97);
     }
 
-    #begin-quest-btn.activated {
-      animation: none;
-      transform: scale(1.05);
-      filter: drop-shadow(0 0 18px rgba(255, 240, 180, 0.75));
-    }
-
-    #begin-text-canvas {
-      width: min(76vw, 330px);
+    .begin-quest-img {
+      width: 100%;
       height: auto;
       display: block;
-      filter: drop-shadow(0 4px 12px rgba(10, 25, 45, 0.55));
+      filter: drop-shadow(0 5px 14px rgba(12, 28, 44, 0.35));
     }
 
-    @keyframes gentlePulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.025); }
-    }
-
-    .splash-footer-hint {
-      position: relative;
-      z-index: 4;
-      padding-bottom: max(env(safe-area-inset-bottom), 24px);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+    .tap-hint {
+      margin-top: 6px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: rgba(255, 253, 247, 0.9);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      color: #FFFDF7;
+      text-shadow: 0 2px 8px rgba(12, 34, 56, 0.65);
+      animation: pulseHint 2.2s infinite ease-in-out;
     }
 
-    /* =========================================================
-       MAIN APP VIEW (BELFAST COMPENDIUM)
-       ========================================================= */
-    #app-container {
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.75; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    /* ==================== MAIN LIST SCREEN ==================== */
+    #app-screen {
       max-width: 680px;
       margin: 0 auto;
-      padding-bottom: 60px;
+      padding: 16px 16px 64px;
     }
 
     .top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(246, 241, 227, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-gold);
-      padding: max(env(safe-area-inset-top), 12px) 16px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 14px;
     }
 
-    .top-bar-title {
+    .btn-ghost {
+      background: var(--parchment-card);
+      border: 1px solid var(--parchment-border);
+      color: var(--ink-primary);
       font-family: 'Cinzel', serif;
-      font-weight: 900;
-      font-size: 1.1rem;
-      color: var(--text-ink);
-      letter-spacing: 0.04em;
-    }
-
-    .icon-btn {
-      background: var(--card-cream);
-      border: 1px solid var(--border-gold);
-      color: var(--hyrule-green);
+      font-size: 0.78rem;
       font-weight: 700;
-      font-size: 0.85rem;
       padding: 7px 12px;
       border-radius: 10px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: background 0.15s ease;
     }
 
-    .icon-btn:active {
-      background: #EDE5D0;
+    .app-brand-center {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--ink-primary);
+    }
+
+    .btn-add-pub {
+      background: var(--hyrule-green);
+      color: #FFFDF7;
+      border: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(44, 110, 73, 0.22);
     }
 
     .hero-banner {
-      padding: 20px 16px 12px;
+      background: var(--parchment-card);
+      border: 1px solid var(--parchment-border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(36, 33, 24, 0.04);
     }
 
-    .compendium-tag {
+    .hero-eyebrow {
       font-family: 'Cinzel', serif;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.16em;
-      color: var(--hyrule-green);
+      letter-spacing: 0.14em;
+      color: var(--antique-gold);
       margin-bottom: 4px;
     }
 
-    .hero-heading {
+    .hero-title {
       font-family: 'Cinzel', serif;
-      font-size: 1.7rem;
-      font-weight: 900;
-      color: var(--text-ink);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink-primary);
       margin-bottom: 6px;
     }
 
-    .hero-sub {
+    .hero-desc {
       font-size: 0.9rem;
-      color: var(--text-muted);
+      color: var(--ink-secondary);
       line-height: 1.45;
     }
 
-    /* Search & Area Pills */
-    .controls-wrap {
-      padding: 8px 16px 14px;
-    }
-
-    .search-input {
+    .search-box {
       width: 100%;
-      background: var(--card-cream);
-      border: 1.5px solid var(--border-gold);
+      padding: 12px 14px;
       border-radius: 12px;
-      padding: 11px 14px;
+      border: 1px solid var(--parchment-border);
+      background: var(--parchment-card);
+      font-family: inherit;
       font-size: 0.95rem;
-      color: var(--text-ink);
+      color: var(--ink-primary);
+      margin-bottom: 10px;
       outline: none;
-      margin-bottom: 12px;
     }
 
-    .search-input:focus {
+    .search-box:focus {
       border-color: var(--hyrule-green);
     }
 
-    .pills-scroll {
+    .filter-row {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
       scrollbar-width: none;
     }
 
-    .pills-scroll::-webkit-scrollbar {
+    .filter-row::-webkit-scrollbar {
       display: none;
     }
 
-    .area-pill {
+    .filter-pill {
       white-space: nowrap;
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      border: 1px solid var(--parchment-border);
+      background: var(--parchment-card);
+      color: var(--ink-secondary);
+      font-size: 0.8rem;
       font-weight: 600;
-      border: 1px solid var(--border-gold);
-      background: var(--card-cream);
-      color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .area-pill.active {
+    .filter-pill.active {
       background: var(--hyrule-green);
       color: #FFFDF7;
       border-color: var(--hyrule-green);
     }
 
-    /* Sections & Cards */
     .section-header {
-      padding: 16px 16px 8px;
-      font-size: 0.76rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
+      margin: 18px 0 10px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
     }
 
-    .section-approved { color: var(--hyrule-green); }
-    .section-danger { color: var(--danger-red); }
-    .section-uncharted { color: var(--tunic-blue); }
+    .section-green { color: var(--hyrule-green); }
+    .section-red { color: var(--blood-crimson); }
+    .section-blue { color: var(--tunic-blue); }
 
-    .tavern-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 0 16px;
-    }
-
-    .tavern-card {
-      background: var(--card-cream);
-      border: 1.5px solid var(--border-gold);
+    .pub-card {
+      background: var(--parchment-card);
+      border: 1px solid var(--parchment-border);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
       cursor: pointer;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
-      text-align: left;
-      width: 100%;
     }
 
-    .tavern-card:active {
-      transform: scale(0.985);
+    .pub-card:active {
+      transform: scale(0.99);
     }
 
-    .tavern-card.approved { border-color: rgba(44, 110, 73, 0.45); }
-    .tavern-card.danger { border-color: rgba(184, 41, 47, 0.45); }
-    .tavern-card.uncharted { border-color: rgba(35, 116, 171, 0.35); }
+    .pub-card.sanctuary { border-left: 4px solid var(--hyrule-green); }
+    .pub-card.danger { border-left: 4px solid var(--blood-crimson); }
+    .pub-card.uncharted { border-left: 4px solid var(--tunic-blue); }
 
-    .rank-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
+    .pub-info h4 {
       font-size: 1rem;
-      flex-shrink: 0;
-    }
-
-    .approved .rank-badge {
-      background: var(--hyrule-green-bg);
-      color: var(--hyrule-green);
-      border: 1.5px solid var(--hyrule-green);
-    }
-
-    .danger .rank-badge {
-      background: var(--danger-red-bg);
-      color: var(--danger-red);
-      border: 1.5px solid var(--danger-red);
-    }
-
-    .uncharted .rank-badge {
-      background: var(--tunic-blue-bg);
-      color: var(--tunic-blue);
-      border: 1.5px solid var(--tunic-blue);
-    }
-
-    .tavern-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .tavern-name {
-      font-family: 'Cinzel', serif;
       font-weight: 700;
-      font-size: 1rem;
-      color: var(--text-ink);
+      color: var(--ink-primary);
       margin-bottom: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .tavern-meta {
+    .pub-meta {
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: var(--ink-secondary);
     }
 
-    .price-box {
+    .price-badge {
       text-align: right;
-      flex-shrink: 0;
+      min-width: 78px;
     }
 
-    .price-val {
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .approved .price-val { color: var(--hyrule-green); }
-    .danger .price-val { color: var(--danger-red); }
-
-    .scouts-count {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .log-btn-pill {
-      font-size: 0.74rem;
+    .price-pill {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 10px;
       font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: var(--tunic-blue-bg);
-      color: var(--tunic-blue);
+      font-size: 0.95rem;
     }
 
-    /* Modals */
+    .pill-green { background: var(--hyrule-green-soft); color: var(--hyrule-green); }
+    .pill-red { background: var(--blood-crimson-soft); color: var(--blood-crimson); }
+    .pill-blue { background: var(--tunic-blue-soft); color: var(--tunic-blue); font-size: 0.8rem; }
+
+    .confirm-count {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
+    .status-banner {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--ink-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* ==================== MODALS ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(24, 20, 14, 0.55);
-      backdrop-filter: blur(4px);
-      z-index: 200;
+      background: rgba(24, 21, 15, 0.52);
       display: none;
       align-items: flex-end;
       justify-content: center;
+      z-index: 1000;
+      padding: 16px;
     }
 
     .modal-backdrop.open {
@@ -500,605 +420,524 @@
     }
 
     .modal-sheet {
-      background: var(--parchment-bg);
-      border-top: 2px solid var(--border-gold);
-      border-radius: 20px 20px 0 0;
+      background: var(--parchment-card);
+      border: 1px solid var(--parchment-border);
+      border-radius: 20px;
       width: 100%;
-      max-width: 540px;
-      padding: 22px 20px max(env(safe-area-inset-bottom), 24px);
-      animation: slideUp 0.25s ease-out;
+      max-width: 500px;
+      padding: 22px 20px 26px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
     }
 
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .modal-title {
+    .modal-sheet h3 {
       font-family: 'Cinzel', serif;
-      font-size: 1.25rem;
-      font-weight: 900;
+      font-size: 1.2rem;
       margin-bottom: 4px;
     }
 
     .modal-sub {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
       margin-bottom: 16px;
     }
 
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-label {
+    .field-label {
       display: block;
       font-size: 0.78rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+      margin-top: 12px;
     }
 
-    .form-input, .form-select {
+    .field-input, .field-select {
       width: 100%;
-      background: var(--card-cream);
-      border: 1.5px solid var(--border-gold);
-      border-radius: 10px;
       padding: 11px 12px;
-      font-size: 1rem;
-      color: var(--text-ink);
+      border-radius: 10px;
+      border: 1px solid var(--parchment-border);
+      background: var(--parchment-bg);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+    }
+
+    .error-msg {
+      color: var(--blood-crimson);
+      font-size: 0.8rem;
+      margin-top: 8px;
+      display: none;
     }
 
     .modal-actions {
       display: flex;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 20px;
     }
 
-    .btn-primary {
+    .btn-cancel {
       flex: 1;
-      background: var(--hyrule-green);
-      color: #FFFDF7;
-      border: none;
+      padding: 12px;
       border-radius: 12px;
-      padding: 13px;
-      font-size: 0.95rem;
+      border: 1px solid var(--parchment-border);
+      background: var(--parchment-bg);
+      color: var(--ink-primary);
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn-secondary {
-      background: var(--card-cream);
-      color: var(--text-ink);
-      border: 1.5px solid var(--border-gold);
+    .btn-submit {
+      flex: 2;
+      padding: 12px;
       border-radius: 12px;
-      padding: 13px 18px;
-      font-size: 0.95rem;
-      font-weight: 600;
+      border: none;
+      background: var(--hyrule-green);
+      color: #FFFDF7;
+      font-weight: 700;
       cursor: pointer;
-    }
-
-    .error-msg {
-      color: var(--danger-red);
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-top: 6px;
-      display: none;
-    }
-
-    .status-banner {
-      text-align: center;
-      padding: 24px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
 
-  <!-- =========================================================
-       SPLASH SCREEN (3 LAYERED PAINTED ASSETS)
-       ========================================================= -->
-  <div id="splash-screen">
-    <!-- Layer 1: Meadow Background -->
+  <!-- ==================== SPLASH SCREEN ==================== -->
+  <section id="splash-screen">
     <img src="meadow-bg.png" alt="Hyrule Meadow" class="splash-bg" />
-    <div class="splash-vignette"></div>
 
-    <!-- Intro Header -->
-    <div class="splash-header">
-      <div class="splash-kicker">Belfast Compendium</div>
-      <h1 class="splash-main-title">PINT QUEST</h1>
-      <p class="splash-concept">
-        Scout Belfast's pubs, log live pint prices, and champion taverns serving under £5.00.
-      </p>
+    <div class="splash-header-card">
+      <div class="splash-eyebrow">Belfast Compendium</div>
+      <h1 class="splash-title">PINT QUEST</h1>
+      <p class="splash-subtitle">Chart the realm of Belfast, log pint prices and uncover noble taverns pouring under £5.</p>
     </div>
 
-    <!-- Center Stage: Layer 2 (Sword) behind Layer 3 (Begin Quest Text) -->
-    <div class="quest-trigger-stage">
-      <canvas id="sword-canvas"></canvas>
+    <div class="quest-stage">
+      <img id="sword-img" src="pint-sword.png" alt="Quest Sword" class="sword-layer" />
 
-      <button id="begin-quest-btn" aria-label="Begin Quest">
-        <canvas id="begin-text-canvas"></canvas>
+      <button id="begin-quest-btn" class="begin-quest-btn" aria-label="Begin Quest">
+        <img id="begin-btn-img" src="begin-btn.png" alt="Begin Quest" class="begin-quest-img" />
+        <span class="tap-hint">Tap Begin Quest to Enter</span>
       </button>
     </div>
+  </section>
 
-    <div class="splash-footer-hint">Tap Begin Quest to Enter</div>
-  </div>
-
-  <!-- =========================================================
-       MAIN BELFAST TAVERN LIST
-       ========================================================= -->
-  <div id="app-container">
+  <!-- ==================== MAIN LIST SCREEN ==================== -->
+  <main id="app-screen">
     <header class="top-bar">
-      <button class="icon-btn" id="replay-splash-btn" title="Title Screen">⚔️ Title</button>
-      <div class="top-bar-title">PINT QUEST</div>
-      <button class="icon-btn" id="open-add-modal-btn">+ Add Pub</button>
+      <button id="back-to-splash" class="btn-ghost">&#9876; Title</button>
+      <span class="app-brand-center">PINT QUEST</span>
+      <button id="open-add-modal" class="btn-add-pub">+ Add Pub</button>
     </header>
 
-    <div class="hero-banner">
-      <div class="compendium-tag">BELFAST COMPENDIUM</div>
-      <h2 class="hero-heading">The Sub-£5 Pint Quest</h2>
-      <p class="hero-sub">Log local pint prices to uncover safe havens and banish overpriced taverns.</p>
+    <section class="hero-banner">
+      <div class="hero-eyebrow">BELFAST COMPENDIUM</div>
+      <h2 class="hero-title">The Sub-£5 Pint Quest</h2>
+      <p class="hero-desc">Log local pint prices to uncover safe havens and banish overpriced taverns.</p>
+    </section>
+
+    <input type="search" id="search-input" class="search-box" placeholder="Search Belfast pubs or postcodes..." />
+
+    <div class="filter-row" id="district-filters">
+      <button class="filter-pill active" data-area="All">All</button>
+      <button class="filter-pill" data-area="City Centre">City Centre</button>
+      <button class="filter-pill" data-area="Cathedral Quarter">Cathedral Quarter</button>
+      <button class="filter-pill" data-area="Botanic & Queen's">Botanic &amp; Queen's</button>
+      <button class="filter-pill" data-area="Ormeau Road">Ormeau Road</button>
+      <button class="filter-pill" data-area="East Belfast">East Belfast</button>
+      <button class="filter-pill" data-area="North & Sailortown">North &amp; Sailortown</button>
+      <button class="filter-pill" data-area="West Belfast">West Belfast</button>
     </div>
 
-    <div class="controls-wrap">
-      <input type="text" id="search-input" class="search-input" placeholder="Search Belfast pubs or drinks..." />
-      <div class="pills-scroll" id="area-pills"></div>
+    <div id="taverns-container">
+      <div class="status-banner">Scouting Belfast taverns...</div>
     </div>
+  </main>
 
-    <div id="loading-state" class="status-banner">Scouting Belfast taverns...</div>
-    <div id="lists-wrapper"></div>
-  </div>
-
-  <!-- =========================================================
-       MODAL 1: LOG / UPDATE PRICE
-       ========================================================= -->
-  <div class="modal-backdrop" id="price-modal">
+  <!-- ==================== LOG PRICE MODAL ==================== -->
+  <div id="price-modal" class="modal-backdrop">
     <div class="modal-sheet">
-      <h3 class="modal-title" id="pm-pub-name">Tavern Name</h3>
-      <p class="modal-sub" id="pm-pub-area">District</p>
+      <h3 id="modal-pub-name">Tavern Name</h3>
+      <p id="modal-pub-area" class="modal-sub">District</p>
 
-      <div class="form-group">
-        <label class="form-label" for="pm-price">Pint Price (£)</label>
-        <input type="number" step="0.01" inputmode="decimal" id="pm-price" class="form-input" placeholder="e.g. 4.85" />
-      </div>
+      <label class="field-label" for="price-input">Pint Price (£)</label>
+      <input type="number" id="price-input" class="field-input" step="0.05" min="2.50" max="12.00" placeholder="e.g. 4.80" />
 
-      <div class="form-group">
-        <label class="form-label" for="pm-drink">Pint Name (Default: Guinness)</label>
-        <input type="text" id="pm-drink" class="form-input" placeholder="Guinness" />
-      </div>
+      <label class="field-label" for="drink-input">Pint Name (Default: Guinness)</label>
+      <input type="text" id="drink-input" class="field-input" placeholder="Guinness" />
 
-      <div class="error-msg" id="pm-error">Please enter a valid price between £2.50 and £12.00.</div>
+      <div id="price-error" class="error-msg">Please enter a valid price between £2.50 and £12.00.</div>
 
       <div class="modal-actions">
-        <button class="btn-secondary" id="pm-cancel">Cancel</button>
-        <button class="btn-primary" id="pm-save">Save Scout Report</button>
+        <button id="cancel-price" class="btn-cancel">Cancel</button>
+        <button id="save-price" class="btn-submit">Save Scout Report</button>
       </div>
     </div>
   </div>
 
-  <!-- =========================================================
-       MODAL 2: ADD NEW BELFAST PUB
-       ========================================================= -->
-  <div class="modal-backdrop" id="add-modal">
+  <!-- ==================== DISCOVER NEW TAVERN MODAL ==================== -->
+  <div id="add-modal" class="modal-backdrop">
     <div class="modal-sheet">
-      <h3 class="modal-title">Discover New Tavern</h3>
-      <p class="modal-sub">Add a Belfast pub or bar (exclude hotels & pure restaurants).</p>
+      <h3>Discover New Tavern</h3>
+      <p class="modal-sub">Add a Belfast pub or bar (exclude hotels &amp; pure restaurants).</p>
 
-      <div class="form-group">
-        <label class="form-label" for="am-name">Pub Name</label>
-        <input type="text" id="am-name" class="form-input" placeholder="e.g. The Crown Liquor Saloon" />
-      </div>
+      <label class="field-label" for="new-pub-name">Pub Name</label>
+      <input type="text" id="new-pub-name" class="field-input" placeholder="e.g. The Deer's Head" />
 
-      <div class="form-group">
-        <label class="form-label" for="am-area">District</label>
-        <select id="am-area" class="form-select">
-          <option value="City Centre">City Centre</option>
-          <option value="Cathedral Quarter">Cathedral Quarter</option>
-          <option value="Botanic & Queen's">Botanic & Queen's</option>
-          <option value="Ormeau Road">Ormeau Road</option>
-          <option value="East Belfast">East Belfast</option>
-          <option value="North & Sailortown">North & Sailortown</option>
-          <option value="West Belfast">West Belfast</option>
-        </select>
-      </div>
+      <label class="field-label" for="new-pub-area">District</label>
+      <select id="new-pub-area" class="field-select">
+        <option value="City Centre">City Centre</option>
+        <option value="Cathedral Quarter">Cathedral Quarter</option>
+        <option value="Botanic & Queen's">Botanic &amp; Queen's</option>
+        <option value="Ormeau Road">Ormeau Road</option>
+        <option value="East Belfast">East Belfast</option>
+        <option value="North & Sailortown">North &amp; Sailortown</option>
+        <option value="West Belfast">West Belfast</option>
+      </select>
 
-      <div class="form-group">
-        <label class="form-label" for="am-drink">Default Pint</label>
-        <input type="text" id="am-drink" class="form-input" value="Guinness" />
-      </div>
+      <label class="field-label" for="new-pub-drink">Default Pint</label>
+      <input type="text" id="new-pub-drink" class="field-input" value="Guinness" />
 
-      <div class="form-group">
-        <label class="form-label" for="am-price">Initial Price (£) — Optional</label>
-        <input type="number" step="0.01" inputmode="decimal" id="am-price" class="form-input" placeholder="Leave blank if unknown" />
-      </div>
+      <label class="field-label" for="new-pub-price">Initial Price (£) — Optional</label>
+      <input type="number" id="new-pub-price" class="field-input" step="0.05" min="2.50" max="12.00" placeholder="e.g. 4.75" />
 
-      <div class="error-msg" id="am-error">Please enter a pub name (and if adding a price, keep it between £2.50 and £12.00).</div>
+      <div id="add-error" class="error-msg">Please enter a pub name (and if adding a price, keep it between £2.50 and £12.00).</div>
 
       <div class="modal-actions">
-        <button class="btn-secondary" id="am-cancel">Cancel</button>
-        <button class="btn-primary" id="am-save">Add to Compendium</button>
+        <button id="cancel-add" class="btn-cancel">Cancel</button>
+        <button id="save-add" class="btn-submit">Add to Compendium</button>
       </div>
     </div>
   </div>
 
   <script>
-    // =========================================================
-    // 1. SUPABASE CONFIGURATION (IRELAND EU-WEST-1)
-    // =========================================================
-    const SUPABASE_URL = "https://mrlrcifsvmwmdscvbtog.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_0ZLWj5cEcjnaRhQjOj3flA_m8uP-6iR";
+    // ==================== SUPABASE CONFIGURATION ====================
+    const SUPABASE_URL = 'https://mrlrcifsvmwmdscvbtog.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_0ZLWj5cEcjnaRhQjOj3flA_m8uP-6iR';
 
-    // =========================================================
-    // 2. AUTOMATIC WHITE-BACKGROUND REMOVAL FOR LAYERED PNGS
-    //    Strips solid white backgrounds from pint-sword.png and
-    //    begin-btn.png so the blue sky & sword show cleanly through.
-    // =========================================================
-    function loadTransparentAsset(imgSrc, canvasId, threshold = 242) {
-      const canvas = document.getElementById(canvasId);
-      const ctx = canvas.getContext("2d");
-      const img = new Image();
-      img.src = imgSrc;
+    let taverns = [];
+    let selectedArea = 'All';
+    let searchQuery = '';
+    let activeTavern = null;
 
-      img.onload = () => {
-        canvas.width = img.naturalWidth;
-        canvas.height = img.naturalHeight;
-        ctx.drawImage(img, 0, 0);
+    // Strip white background from begin-btn.png and pint-sword.png so sky shows cleanly through
+    function makeWhiteTransparent(imgElement) {
+      const process = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          canvas.width = imgElement.naturalWidth;
+          canvas.height = imgElement.naturalHeight;
+          if (!canvas.width || !canvas.height) return;
 
-        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const data = imageData.data;
+          ctx.drawImage(imgElement, 0, 0);
+          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const data = imageData.data;
 
-        for (let i = 0; i < data.length; i += 4) {
-          const r = data[i];
-          const g = data[i + 1];
-          const b = data[i + 2];
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+            const brightness = (r + g + b) / 3;
+            const maxDiff = Math.max(Math.abs(r - g), Math.abs(g - b), Math.abs(r - b));
 
-          // Smoothly feather near-white pixels for clean anti-aliased edges
-          if (r > threshold && g > threshold && b > threshold) {
-            data[i + 3] = 0;
-          } else if (r > threshold - 18 && g > threshold - 18 && b > threshold - 18) {
-            const avg = (r + g + b) / 3;
-            const alphaFactor = 1 - (avg - (threshold - 18)) / 18;
-            data[i + 3] = Math.max(0, Math.min(255, Math.round(data[i + 3] * alphaFactor)));
+            // Near-white neutral pixels become transparent with smooth anti-aliased edges
+            if (brightness > 238 && maxDiff < 18) {
+              data[i + 3] = 0;
+            } else if (brightness > 215 && maxDiff < 22) {
+              const alphaFactor = (238 - brightness) / 23;
+              data[i + 3] = Math.round(data[i + 3] * Math.max(0, Math.min(1, alphaFactor)));
+            }
           }
-        }
 
-        ctx.putImageData(imageData, 0, 0);
+          ctx.putImageData(imageData, 0, 0);
+          imgElement.src = canvas.toDataURL('image/png');
+        } catch (err) {
+          // Fallback if opened via local file:// without server
+          imgElement.style.mixBlendMode = 'multiply';
+        }
       };
+
+      if (imgElement.complete) {
+        process();
+      } else {
+        imgElement.addEventListener('load', process, { once: true });
+      }
     }
 
-    loadTransparentAsset("pint-sword.png", "sword-canvas", 242);
-    loadTransparentAsset("begin-btn.png", "begin-text-canvas", 240);
+    makeWhiteTransparent(document.getElementById('begin-btn-img'));
+    makeWhiteTransparent(document.getElementById('sword-img'));
 
-    // =========================================================
-    // 3. SPLASH SCREEN & DARTING SWORD INTERACTION
-    // =========================================================
-    const splashScreen = document.getElementById("splash-screen");
-    const beginBtn = document.getElementById("begin-quest-btn");
-    const swordCanvas = document.getElementById("sword-canvas");
-    const replayBtn = document.getElementById("replay-splash-btn");
+    // ==================== SPLASH INTERACTION ====================
+    const splashScreen = document.getElementById('splash-screen');
+    const beginBtn = document.getElementById('begin-quest-btn');
+    const swordImg = document.getElementById('sword-img');
+    let questStarted = false;
 
-    let isAnimating = false;
+    beginBtn.addEventListener('click', () => {
+      if (questStarted) return;
+      questStarted = true;
+      swordImg.classList.add('dart-in');
 
-    beginBtn.addEventListener("click", () => {
-      if (isAnimating) return;
-      isAnimating = true;
-
-      // 1. Dart the sword from off-screen left right behind BEGIN QUEST
-      swordCanvas.classList.add("dart-in");
-      beginBtn.classList.add("activated");
-
-      // 2. Hold briefly so the sword locks in as the backdrop, then fade into app
       setTimeout(() => {
-        splashScreen.classList.add("fade-out");
-        isAnimating = false;
+        splashScreen.classList.add('fade-out');
       }, 1150);
     });
 
-    replayBtn.addEventListener("click", () => {
-      swordCanvas.classList.remove("dart-in");
-      beginBtn.classList.remove("activated");
-      splashScreen.classList.remove("fade-out");
+    document.getElementById('back-to-splash').addEventListener('click', () => {
+      questStarted = false;
+      swordImg.classList.remove('dart-in');
+      splashScreen.classList.remove('fade-out');
     });
 
-    // =========================================================
-    // 4. BELFAST TAVERN DATA & LIVE SUPABASE SYNC
-    // =========================================================
-    let allTaverns = [];
-    let selectedArea = "All";
-    let activeTavern = null;
-
-    const areas = [
-      "All",
-      "City Centre",
-      "Cathedral Quarter",
-      "Botanic & Queen's",
-      "Ormeau Road",
-      "East Belfast",
-      "North & Sailortown",
-      "West Belfast"
-    ];
-
-    function renderAreaPills() {
-      const container = document.getElementById("area-pills");
-      container.innerHTML = "";
-      areas.forEach(area => {
-        const btn = document.createElement("button");
-        btn.className = "area-pill" + (selectedArea === area ? " active" : "");
-        btn.textContent = area;
-        btn.onclick = () => {
-          selectedArea = area;
-          renderAreaPills();
-          renderTaverns();
-        };
-        container.appendChild(btn);
-      });
-    }
-
+    // ==================== SUPABASE API CALLS ====================
     async function fetchTaverns() {
-      const loadingEl = document.getElementById("loading-state");
+      const container = document.getElementById('taverns-container');
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/taverns?select=*`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/taverns?select=*&order=id.asc`, {
           headers: {
-            "apikey": SUPABASE_KEY,
-            "Authorization": `Bearer ${SUPABASE_KEY}`
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`
           }
         });
-        if (!res.ok) throw new Error("Failed to load taverns");
-        allTaverns = await res.json();
-        loadingEl.style.display = "none";
+        if (!res.ok) throw new Error('Failed to load taverns');
+        taverns = await res.json();
         renderTaverns();
       } catch (err) {
-        loadingEl.textContent = "Could not connect to Belfast Compendium. Pull down or refresh to retry.";
+        container.innerHTML = `<div class="status-banner">Could not connect to Belfast tavern database. Please check your connection and refresh.</div>`;
       }
     }
 
     function renderTaverns() {
-      const wrapper = document.getElementById("lists-wrapper");
-      const query = document.getElementById("search-input").value.trim().toLowerCase();
-
-      const filtered = allTaverns.filter(t => {
-        const matchesArea = selectedArea === "All" || t.area === selectedArea;
-        const matchesSearch =
-          !query ||
-          (t.pub_name && t.pub_name.toLowerCase().includes(query)) ||
-          (t.drink_name && t.drink_name.toLowerCase().includes(query)) ||
-          (t.area && t.area.toLowerCase().includes(query));
-        return matchesArea && matchesSearch;
+      const container = document.getElementById('taverns-container');
+      const filtered = taverns.filter(t => {
+        const matchesArea = selectedArea === 'All' || (t.area || '').toLowerCase() === selectedArea.toLowerCase();
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery = !q ||
+          (t.pub_name || '').toLowerCase().includes(q) ||
+          (t.area || '').toLowerCase().includes(q) ||
+          (t.postcode || '').toLowerCase().includes(q);
+        return matchesArea && matchesQuery;
       });
 
-      const approved = filtered
-        .filter(t => t.price !== null && Number(t.price) < 5.0)
+      const sanctuaries = filtered
+        .filter(t => t.price !== null && Number(t.price) < 5.00)
         .sort((a, b) => Number(a.price) - Number(b.price));
 
-      const danger = filtered
-        .filter(t => t.price !== null && Number(t.price) >= 5.0)
+      const dangerZones = filtered
+        .filter(t => t.price !== null && Number(t.price) >= 5.00)
         .sort((a, b) => Number(a.price) - Number(b.price));
 
       const uncharted = filtered
         .filter(t => t.price === null || t.price === undefined)
-        .sort((a, b) => a.pub_name.localeCompare(b.pub_name));
+        .sort((a, b) => (a.pub_name || '').localeCompare(b.pub_name || ''));
 
-      let html = "";
+      let html = '';
 
-      if (approved.length > 0) {
-        html += `<div class="section-header section-approved">🛡️ APPROVED SANCTUARIES (&lt; £5.00)</div>`;
-        html += `<div class="tavern-list">`;
-        approved.forEach((t, idx) => {
-          html += buildCardHTML(t, "approved", `#${idx + 1}`);
+      if (sanctuaries.length > 0) {
+        html += `<div class="section-header section-green"><span>APPROVED SANCTUARIES (&lt; £5.00)</span><span>${sanctuaries.length}</span></div>`;
+        sanctuaries.forEach((t, idx) => {
+          html += buildCardHTML(t, 'sanctuary', 'pill-green', `#${idx + 1} · `);
         });
-        html += `</div>`;
       }
 
-      if (danger.length > 0) {
-        html += `<div class="section-header section-danger">⚠️ DANGER ZONES (£5.00+)</div>`;
-        html += `<div class="tavern-list">`;
-        danger.forEach(t => {
-          html += buildCardHTML(t, "danger", "🔥");
+      if (dangerZones.length > 0) {
+        html += `<div class="section-header section-red"><span>DANGER ZONES (£5.00+)</span><span>${dangerZones.length}</span></div>`;
+        dangerZones.forEach(t => {
+          html += buildCardHTML(t, 'danger', 'pill-red', '');
         });
-        html += `</div>`;
       }
 
       if (uncharted.length > 0) {
-        html += `<div class="section-header section-uncharted">🗺️ UNCHARTED TAVERNS (TAP TO SCOUT)</div>`;
-        html += `<div class="tavern-list">`;
+        html += `<div class="section-header section-blue"><span>UNCHARTED TAVERNS (TAP TO SCOUT)</span><span>${uncharted.length}</span></div>`;
         uncharted.forEach(t => {
-          html += buildCardHTML(t, "uncharted", "?");
+          html += buildCardHTML(t, 'uncharted', 'pill-blue', '');
         });
-        html += `</div>`;
       }
 
       if (!html) {
-        html = `<div class="status-banner">No matching Belfast taverns found.</div>`;
+        html = `<div class="status-banner">No Belfast taverns matched your search. Tap <strong>+ Add Pub</strong> to chart a new one!</div>`;
       }
 
-      wrapper.innerHTML = html;
+      container.innerHTML = html;
 
-      document.querySelectorAll(".tavern-card").forEach(card => {
-        card.addEventListener("click", () => {
+      document.querySelectorAll('.pub-card').forEach(card => {
+        card.addEventListener('click', () => {
           const id = Number(card.dataset.id);
-          const tavern = allTaverns.find(item => item.id === id);
+          const tavern = taverns.find(item => item.id === id);
           if (tavern) openPriceModal(tavern);
         });
       });
     }
 
-    function buildCardHTML(t, statusClass, badgeText) {
+    function buildCardHTML(t, cardClass, pillClass, rankPrefix) {
       const hasPrice = t.price !== null && t.price !== undefined;
-      const priceDisplay = hasPrice
-        ? `<div class="price-box">
-             <div class="price-val">£${Number(t.price).toFixed(2)}</div>
-             <div class="scouts-count">✓ ${t.confirmations || 0} scouts</div>
-           </div>`
-        : `<div class="log-btn-pill">LOG PRICE</div>`;
+      const priceText = hasPrice ? `£${Number(t.price).toFixed(2)}` : 'Scout Pint';
+      const drinkLabel = t.drink_name || 'Guinness';
+      const areaLabel = t.area || 'Belfast';
+      const confText = hasPrice ? `${t.confirmations || 1} scout${(t.confirmations || 1) === 1 ? '' : 's'}` : 'Uncharted';
 
       return `
-        <button class="tavern-card ${statusClass}" data-id="${t.id}">
-          <div class="rank-badge">${badgeText}</div>
-          <div class="tavern-info">
-            <div class="tavern-name">${escapeHTML(t.pub_name)}</div>
-            <div class="tavern-meta">${escapeHTML(t.area)} • ${escapeHTML(t.drink_name || "Guinness")}</div>
+        <div class="pub-card ${cardClass}" data-id="${t.id}">
+          <div class="pub-info">
+            <h4>${rankPrefix}${escapeHTML(t.pub_name)}</h4>
+            <div class="pub-meta">${escapeHTML(areaLabel)} · ${escapeHTML(drinkLabel)}</div>
           </div>
-          ${priceDisplay}
-        </button>
+          <div class="price-badge">
+            <span class="price-pill ${pillClass}">${priceText}</span>
+            <span class="confirm-count">${confText}</span>
+          </div>
+        </div>
       `;
     }
 
     function escapeHTML(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
     }
 
-    // =========================================================
-    // 5. MODAL HANDLERS (PATCH PRICE & INSERT NEW PUB)
-    // =========================================================
-    const priceModal = document.getElementById("price-modal");
-    const addModal = document.getElementById("add-modal");
+    // ==================== FILTER & SEARCH ====================
+    document.getElementById('search-input').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderTaverns();
+    });
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        selectedArea = pill.dataset.area;
+        renderTaverns();
+      });
+    });
+
+    // ==================== LOG PRICE MODAL ====================
+    const priceModal = document.getElementById('price-modal');
+    const priceInput = document.getElementById('price-input');
+    const drinkInput = document.getElementById('drink-input');
+    const priceError = document.getElementById('price-error');
 
     function openPriceModal(tavern) {
       activeTavern = tavern;
-      document.getElementById("pm-pub-name").textContent = tavern.pub_name;
-      document.getElementById("pm-pub-area").textContent = tavern.area;
-      document.getElementById("pm-price").value = tavern.price !== null ? Number(tavern.price).toFixed(2) : "";
-      document.getElementById("pm-drink").value = tavern.drink_name || "Guinness";
-      document.getElementById("pm-error").style.display = "none";
-      priceModal.classList.add("open");
+      document.getElementById('modal-pub-name').textContent = tavern.pub_name;
+      document.getElementById('modal-pub-area').textContent = tavern.area || 'Belfast';
+      priceInput.value = tavern.price !== null && tavern.price !== undefined ? Number(tavern.price).toFixed(2) : '';
+      drinkInput.value = tavern.drink_name || 'Guinness';
+      priceError.style.display = 'none';
+      priceModal.classList.add('open');
     }
 
-    document.getElementById("pm-cancel").onclick = () => priceModal.classList.remove("open");
+    document.getElementById('cancel-price').addEventListener('click', () => {
+      priceModal.classList.remove('open');
+    });
 
-    document.getElementById("pm-save").onclick = async () => {
+    document.getElementById('save-price').addEventListener('click', async () => {
       if (!activeTavern) return;
-      const rawPrice = parseFloat(document.getElementById("pm-price").value);
-      const drinkVal = document.getElementById("pm-drink").value.trim() || "Guinness";
-      const errEl = document.getElementById("pm-error");
-
-      if (isNaN(rawPrice) || rawPrice < 2.5 || rawPrice > 12.0) {
-        errEl.style.display = "block";
+      const rawVal = parseFloat(priceInput.value);
+      if (isNaN(rawVal) || rawVal < 2.50 || rawVal > 12.00) {
+        priceError.style.display = 'block';
         return;
       }
 
-      const roundedPrice = Math.round(rawPrice * 100) / 100;
-      const newConfirmations = (Number(activeTavern.confirmations) || 0) + 1;
-      const today = new Date().toISOString().split("T")[0];
+      const roundedPrice = Math.round(rawVal * 100) / 100;
+      const finalDrink = drinkInput.value.trim() || 'Guinness';
+      const newConfirmations = (activeTavern.confirmations || 0) + 1;
+      const today = new Date().toISOString().split('T')[0];
 
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/taverns?id=eq.${activeTavern.id}`, {
-          method: "PATCH",
+          method: 'PATCH',
           headers: {
-            "apikey": SUPABASE_KEY,
-            "Authorization": `Bearer ${SUPABASE_KEY}`,
-            "Content-Type": "application/json",
-            "Prefer": "return=representation"
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=representation'
           },
           body: JSON.stringify({
             price: roundedPrice,
-            drink_name: drinkVal,
+            drink_name: finalDrink,
             confirmations: newConfirmations,
             last_updated: today
           })
         });
 
-        if (!res.ok) throw new Error("Update failed");
-        priceModal.classList.remove("open");
+        if (!res.ok) throw new Error('Update failed');
+        priceModal.classList.remove('open');
         await fetchTaverns();
-      } catch (e) {
-        errEl.textContent = "Could not save price. Please check your connection.";
-        errEl.style.display = "block";
+      } catch (err) {
+        priceError.textContent = 'Could not save report. Please try again.';
+        priceError.style.display = 'block';
       }
-    };
+    });
 
-    document.getElementById("open-add-modal-btn").onclick = () => {
-      document.getElementById("am-name").value = "";
-      document.getElementById("am-drink").value = "Guinness";
-      document.getElementById("am-price").value = "";
-      document.getElementById("am-error").style.display = "none";
-      addModal.classList.add("open");
-    };
+    // ==================== ADD NEW TAVERN MODAL ====================
+    const addModal = document.getElementById('add-modal');
+    const addError = document.getElementById('add-error');
 
-    document.getElementById("am-cancel").onclick = () => addModal.classList.remove("open");
+    document.getElementById('open-add-modal').addEventListener('click', () => {
+      document.getElementById('new-pub-name').value = '';
+      document.getElementById('new-pub-drink').value = 'Guinness';
+      document.getElementById('new-pub-price').value = '';
+      addError.style.display = 'none';
+      addModal.classList.add('open');
+    });
 
-    document.getElementById("am-save").onclick = async () => {
-      const pubName = document.getElementById("am-name").value.trim();
-      const areaVal = document.getElementById("am-area").value;
-      const drinkVal = document.getElementById("am-drink").value.trim() || "Guinness";
-      const priceText = document.getElementById("am-price").value.trim();
-      const errEl = document.getElementById("am-error");
+    document.getElementById('cancel-add').addEventListener('click', () => {
+      addModal.classList.remove('open');
+    });
 
-      if (!pubName) {
-        errEl.style.display = "block";
+    document.getElementById('save-add').addEventListener('click', async () => {
+      const name = document.getElementById('new-pub-name').value.trim();
+      const area = document.getElementById('new-pub-area').value;
+      const drink = document.getElementById('new-pub-drink').value.trim() || 'Guinness';
+      const rawPriceStr = document.getElementById('new-pub-price').value.trim();
+
+      if (!name) {
+        addError.style.display = 'block';
         return;
       }
 
-      let finalPrice = null;
-      if (priceText !== "") {
-        const parsed = parseFloat(priceText);
-        if (isNaN(parsed) || parsed < 2.5 || parsed > 12.0) {
-          errEl.style.display = "block";
+      let pricePayload = null;
+      let confirmationsPayload = 0;
+      let updatedPayload = null;
+
+      if (rawPriceStr !== '') {
+        const parsed = parseFloat(rawPriceStr);
+        if (isNaN(parsed) || parsed < 2.50 || parsed > 12.00) {
+          addError.style.display = 'block';
           return;
         }
-        finalPrice = Math.round(parsed * 100) / 100;
+        pricePayload = Math.round(parsed * 100) / 100;
+        confirmationsPayload = 1;
+        updatedPayload = new Date().toISOString().split('T')[0];
       }
-
-      const today = new Date().toISOString().split("T")[0];
 
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/taverns`, {
-          method: "POST",
+          method: 'POST',
           headers: {
-            "apikey": SUPABASE_KEY,
-            "Authorization": `Bearer ${SUPABASE_KEY}`,
-            "Content-Type": "application/json"
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            pub_name: pubName,
-            area: areaVal,
-            drink_name: drinkVal,
-            price: finalPrice,
-            confirmations: finalPrice !== null ? 1 : 0,
-            last_updated: finalPrice !== null ? today : null
+            pub_name: name,
+            area: area,
+            drink_name: drink,
+            price: pricePayload,
+            confirmations: confirmationsPayload,
+            last_updated: updatedPayload
           })
         });
 
-        if (!res.ok) throw new Error("Insert failed");
-        addModal.classList.remove("open");
+        if (!res.ok) throw new Error('Insert failed');
+        addModal.classList.remove('open');
         await fetchTaverns();
-      } catch (e) {
-        errEl.textContent = "Could not add tavern. Please try again.";
-        errEl.style.display = "block";
+      } catch (err) {
+        addError.textContent = 'Could not add tavern. Please try again.';
+        addError.style.display = 'block';
       }
-    };
+    });
 
-    document.getElementById("search-input").addEventListener("input", renderTaverns);
-
-    // =========================================================
-    // 6. DYNAMIC PWA MANIFEST
-    // =========================================================
-    const manifestObj = {
-      name: "Pint Quest Belfast",
-      short_name: "Pint Quest",
-      start_url: ".",
-      display: "standalone",
-      background_color: "#F6F1E3",
-      theme_color: "#2C6E49",
-      icons: [
-        {
-          src: "meadow-bg.png",
-          sizes: "512x512",
-          type: "image/png"
-        }
-      ]
-    };
-    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/json" });
-    document.getElementById("pwa-manifest").setAttribute("href", URL.createObjectURL(manifestBlob));
-
-    // Initialize
-    renderAreaPills();
+    // Boot
     fetchTaverns();
   </script>
 </body>
